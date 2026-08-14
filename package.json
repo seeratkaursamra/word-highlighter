@@ -1,0 +1,255 @@
+{
+	"name": "word-highlighter",
+	"displayName": "Word Highlighter",
+	"description": "Right-click any word to highlight every occurrence in a color. Highlight a second word in a different color — like Notepad++.",
+	"version": "0.0.1",
+	"publisher": "seeratsamra",
+	"license": "MIT",
+	"icon": "media/icon.png",
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"highlight",
+		"highlighter",
+		"notepad++",
+		"word",
+		"marker",
+		"multi-color"
+	],
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "wordHighlighter.toggle",
+				"title": "Highlight Word",
+				"category": "Word Highlighter"
+			},
+			{
+				"command": "wordHighlighter.highlightWithColor",
+				"title": "Highlight with Color...",
+				"category": "Word Highlighter"
+			},
+			{
+				"command": "wordHighlighter.remove",
+				"title": "Remove Highlight",
+				"category": "Word Highlighter"
+			},
+			{
+				"command": "wordHighlighter.clearAll",
+				"title": "Clear All Highlights",
+				"category": "Word Highlighter"
+			},
+			{
+				"command": "wordHighlighter.next",
+				"title": "Go to Next Occurrence",
+				"category": "Word Highlighter"
+			},
+			{
+				"command": "wordHighlighter.previous",
+				"title": "Go to Previous Occurrence",
+				"category": "Word Highlighter"
+			},
+			{
+				"command": "wordHighlighter.list",
+				"title": "Manage Highlights",
+				"category": "Word Highlighter"
+			}
+		],
+		"menus": {
+			"commandPalette": [
+				{
+					"command": "wordHighlighter.remove",
+					"when": "wordHighlighter.onHighlight"
+				},
+				{
+					"command": "wordHighlighter.clearAll",
+					"when": "wordHighlighter.hasHighlights"
+				},
+				{
+					"command": "wordHighlighter.next",
+					"when": "wordHighlighter.onHighlight"
+				},
+				{
+					"command": "wordHighlighter.previous",
+					"when": "wordHighlighter.onHighlight"
+				},
+				{
+					"command": "wordHighlighter.list",
+					"when": "wordHighlighter.hasHighlights"
+				}
+			],
+			"editor/context": [
+				{
+					"submenu": "wordHighlighter.submenu",
+					"group": "wordHighlighter"
+				}
+			],
+			"wordHighlighter.submenu": [
+				{
+					"command": "wordHighlighter.toggle",
+					"group": "1_toggle"
+				},
+				{
+					"command": "wordHighlighter.highlightWithColor",
+					"group": "1_toggle"
+				},
+				{
+					"command": "wordHighlighter.remove",
+					"group": "2_remove",
+					"when": "wordHighlighter.onHighlight"
+				},
+				{
+					"command": "wordHighlighter.clearAll",
+					"group": "2_remove",
+					"when": "wordHighlighter.hasHighlights"
+				},
+				{
+					"command": "wordHighlighter.next",
+					"group": "3_nav",
+					"when": "wordHighlighter.onHighlight"
+				},
+				{
+					"command": "wordHighlighter.previous",
+					"group": "3_nav",
+					"when": "wordHighlighter.onHighlight"
+				}
+			]
+		},
+		"submenus": [
+			{
+				"id": "wordHighlighter.submenu",
+				"label": "Word Highlighter"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "wordHighlighter.toggle",
+				"key": "ctrl+alt+h",
+				"mac": "cmd+alt+h",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "wordHighlighter.clearAll",
+				"key": "ctrl+alt+shift+h",
+				"mac": "cmd+alt+shift+h",
+				"when": "editorTextFocus && wordHighlighter.hasHighlights"
+			},
+			{
+				"command": "wordHighlighter.next",
+				"key": "ctrl+alt+n",
+				"mac": "cmd+alt+n",
+				"when": "editorTextFocus && wordHighlighter.onHighlight"
+			},
+			{
+				"command": "wordHighlighter.previous",
+				"key": "ctrl+alt+p",
+				"mac": "cmd+alt+p",
+				"when": "editorTextFocus && wordHighlighter.onHighlight"
+			}
+		],
+		"configuration": {
+			"title": "Word Highlighter",
+			"properties": {
+				"wordHighlighter.caseSensitive": {
+					"type": "boolean",
+					"default": true,
+					"description": "Match highlighted words with case sensitivity."
+				},
+				"wordHighlighter.persistHighlights": {
+					"type": "boolean",
+					"default": true,
+					"description": "Remember highlights in this workspace across reloads."
+				},
+				"wordHighlighter.colors": {
+					"type": "array",
+					"description": "Colors used in order as you highlight more words.",
+					"items": {
+						"type": "object",
+						"required": [
+							"name",
+							"background",
+							"overview"
+						],
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"background": {
+								"type": "string"
+							},
+							"overview": {
+								"type": "string"
+							}
+						}
+					},
+					"default": [
+						{
+							"name": "Gold",
+							"background": "rgba(255, 215, 0, 0.45)",
+							"overview": "#FFD700"
+						},
+						{
+							"name": "Sky",
+							"background": "rgba(64, 156, 255, 0.40)",
+							"overview": "#409CFF"
+						},
+						{
+							"name": "Pink",
+							"background": "rgba(255, 105, 180, 0.40)",
+							"overview": "#FF69B4"
+						},
+						{
+							"name": "Lime",
+							"background": "rgba(50, 205, 50, 0.40)",
+							"overview": "#32CD32"
+						},
+						{
+							"name": "Orange",
+							"background": "rgba(255, 140, 0, 0.45)",
+							"overview": "#FF8C00"
+						},
+						{
+							"name": "Violet",
+							"background": "rgba(186, 85, 211, 0.40)",
+							"overview": "#BA55D3"
+						},
+						{
+							"name": "Red",
+							"background": "rgba(255, 82, 82, 0.40)",
+							"overview": "#FF5252"
+						},
+						{
+							"name": "Cyan",
+							"background": "rgba(0, 206, 209, 0.40)",
+							"overview": "#00CED1"
+						}
+					]
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"pretest": "npm run compile",
+		"test": "npm run test:unit && npm run test:integration",
+		"test:unit": "node --test out/matching.test.js",
+		"test:integration": "vscode-test"
+	},
+	"devDependencies": {
+		"@types/mocha": "^10.0.10",
+		"@types/node": "^22.15.0",
+		"@types/vscode": "^1.80.0",
+		"@vscode/test-cli": "^0.0.15",
+		"@vscode/test-electron": "^3.1.0",
+		"typescript": "^5.8.2"
+	}
+}
